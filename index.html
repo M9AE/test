@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Test son</title>
+  <style>
+    body { margin: 0; font-family: system-ui, Roboto, sans-serif; background: #f6f1e8; color: #1d1b19; }
+    main { max-width: 560px; margin: 0 auto; padding: 16px 16px 40px; }
+    h1 { font-size: 22px; margin: 8px 0 4px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #7a7166; margin: 18px 0 8px; }
+    .info { font-size: 12px; color: #7a7166; word-break: break-all; }
+    button { font: inherit; width: 100%; padding: 14px; margin: 5px 0; border: 0; border-radius: 14px; background: #1d1b19; color: #fff; text-align: left; }
+    button small { display: block; opacity: .7; font-size: 12px; margin-top: 2px; }
+    button.red { background: #c8402c; }
+    .row { display: flex; gap: 8px; }
+    .row button { text-align: center; }
+    .chip { background: #fff; color: #1d1b19; border: 1px solid #e6ddcf; }
+    .chip.on { background: #1d1b19; color: #fff; }
+    #heard { min-height: 48px; font-size: 24px; background: #fff; border-radius: 14px; padding: 12px; border: 1px solid #e6ddcf; }
+    #log { font: 12px ui-monospace, monospace; background: #fff; border: 1px solid #e6ddcf; border-radius: 12px; padding: 10px; white-space: pre-wrap; min-height: 120px; }
+    .ok { color: #2f7d5b; } .ko { color: #c8402c; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Test son &amp; micro</h1>
+  <div class="info" id="info"></div>
+
+  <h2>1. Sons embarqués (fichiers)</h2>
+  <button data-t="file" data-src="sons/bip.wav">Bip<small>fichier WAV dans l'appli</small></button>
+  <button data-t="file" data-src="sons/fr.mp3">Phrase française<small>MP3 généré à la compilation</small></button>
+  <button data-t="file" data-src="sons/zh.mp3">Phrase chinoise 你好<small>MP3 généré à la compilation</small></button>
+
+  <h2>2. Synthèse vocale</h2>
+  <button data-t="web" data-lang="fr-FR">Synthèse du WebView (fr)<small>speechSynthesis du navigateur intégré</small></button>
+  <button data-t="native" data-lang="fr-FR">Synthèse Android (fr)<small>moteur du téléphone via plugin</small></button>
+  <button data-t="native" data-lang="zh-CN">Synthèse Android (中文)<small>moteur du téléphone via plugin</small></button>
+  <button data-t="langs">Langues du moteur Android<small>liste ce que le moteur sait dire</small></button>
+
+  <h2>3. Reconnaissance vocale</h2>
+  <div class="row"><button class="chip on" data-lang-stt="fr-FR">Français</button><button class="chip" data-lang-stt="zh-CN">中文</button></div>
+  <button class="red" data-t="stt">🎤 Parler<small>touche, parle, attends le résultat</small></button>
+  <div id="heard"></div>
+
+  <h2>Journal</h2>
+  <div id="log"></div>
+  <button class="chip" data-t="copy">Copier le journal</button>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
